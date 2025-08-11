@@ -1,7 +1,7 @@
-<div class="container">
-  
-  <!-- Header (same width as 3 cards) -->
-  <header>
+<!-- One clamp wrapper: header, grid, and news share the SAME width -->
+<div class="layout-clamp">
+  <!-- Header (blue box) – same width as the 3 cards together -->
+  <header class="title-card">
     <h1>{{ title }}</h1>
     <button class="btn-primary" (click)="refreshAll()" [disabled]="loading">Refresh All</button>
   </header>
@@ -9,10 +9,8 @@
   <!-- Error if any -->
   <section *ngIf="error" class="error">{{ error }}</section>
 
-  <!-- Main Grid -->
+  <!-- Main Grid (3 fixed-width cards) -->
   <section class="grid">
-
-    <!-- App Info -->
     <div class="card" *ngIf="info">
       <h2>App Info</h2>
       <ul>
@@ -23,7 +21,6 @@
       </ul>
     </div>
 
-    <!-- Server Time -->
     <div class="card" *ngIf="time">
       <h2>Server Time</h2>
       <p><b>Now:</b> {{ time.isoDateTime }}</p>
@@ -31,7 +28,6 @@
       <button (click)="fetchTime()">Refresh Time</button>
     </div>
 
-    <!-- Stats -->
     <div class="card" *ngIf="stats">
       <h2>Stats</h2>
       <ul>
@@ -40,10 +36,9 @@
         </li>
       </ul>
     </div>
-
   </section>
 
-  <!-- News -->
+  <!-- News spans the same clamp width -->
   <section class="card news-section" *ngIf="news?.length">
     <h2>News</h2>
     <ul class="news">
@@ -53,5 +48,4 @@
       </li>
     </ul>
   </section>
-
 </div>
