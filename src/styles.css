@@ -1,1 +1,128 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+:root {
+  --primary-color: #005bbc;
+  --primary-dark: #0d47a1;
+  --accent-color: #ff9800;
+  --background-color: #f5f7fa;
+  --card-bg: #ffffff;
+  --text-color: #333333;
+  --border-color: #e0e0e0;
+
+  /* Tune card width */
+  --card-width: 400px;         /* adjust to taste */
+  --gap: 16px;                 /* space between cards */
+
+  /* EXACT total for 3 cards + 2 gaps (no container padding added!) */
+  --layout-width: calc((var(--card-width) * 3) + (var(--gap) * 2));
+}
+
+/* Reset & Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Fixed-width ruler for everything inside the app */
+app-root .container {
+  width: var(--layout-width) !important;  /* exactly 3 cards + 2 gaps */
+  max-width: none !important;
+  margin: 0 auto;
+  padding: 0;                              /* critical: no padding here */
+}
+
+/* Header: same outer width as grid; add inner padding here instead */
+app-root header {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 1rem;                           /* inner spacing lives here */
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;                              /* matches container width */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+app-root header h1 { font-size: 1.8rem; margin: 0; }
+
+/* Header button */
+app-root header button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Grid: EXACTLY 3 fixed-width columns */
+app-root .grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--card-width));
+  gap: var(--gap);
+  justify-content: start;
+}
+
+/* Card (for the 3 top blocks) */
+app-root .card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  width: var(--card-width);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+app-root .card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4rem;
+}
+app-root .card ul { list-style: none; }
+app-root .card ul li { padding: 0.25rem 0; }
+
+/* News: spans the same fixed container width; has its own inner padding */
+app-root .card.news-section {
+  width: 100% !important;                  /* fill container width */
+  padding: 1rem;                           /* inner spacing */
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+app-root .news-section { margin-top: 2rem; }
+app-root .news li { margin-bottom: 0.5rem; }
+app-root .news a { color: var(--primary-dark); text-decoration: none; }
+app-root .news a:hover { text-decoration: underline; }
+
+/* Error */
+app-root .error {
+  color: red; font-weight: bold; margin-bottom: 1rem;
+}
+
+/* Primary button (also used in header) */
+app-root .btn-primary {
+  background-color: var(--primary-color) !important;
+  color: #fff !important;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+app-root .btn-primary:hover {
+  background-color: orange !important;
+  color: #fff !important;
+}
+
+/* Keep date/time on a single line inside cards */
+app-root .card p,
+app-root .card li {
+  white-space: nowrap;
+}
